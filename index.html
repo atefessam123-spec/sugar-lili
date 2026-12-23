@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=9b5fb88c-a8d7-4284-b656-ba95b2e009df
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>sugar lili | المنيو</title>
+<meta name="description" content="منيو sugar lili — تورت، جاتو، تشيز كيك، دوناتس، كب كيك، براونيز وكوكيز. اختاري طلبك وابعته على واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="sugar lili | المنيو">
+<meta property="og:description" content="كيك معمول بحب لكل مناسباتك. تصفحي المنيو وابعتي طلبك على واتساب.">
+<meta property="og:image" content="assets/logo.svg">
+<meta name="theme-color" content="#B03A5B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="sugar lili">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <img class="brand-logo" src="assets/logo.svg" alt="شعار sugar lili" width="54" height="54">
+    <div class="brand-text">
+      <h1 class="brand-name" id="brandName">sugar lili</h1>
+      <p class="brand-slogan" id="brandSlogan">كيك معمول بحب لكل مناسباتك</p>
+    </div>
+    <button class="info-btn" id="infoBtn" type="button" aria-label="معلومات عن sugar lili" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+  </div>
+
+  <p class="notice-strip" id="noticeStrip">الطلب بيتبعت كطلب مبدئي، وبنأكده معاك بالرسالة قبل التنفيذ.</p>
+
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="search" id="searchInput" class="search-input" placeholder="دوّري على حاجة معينة..." aria-label="ابحثي في المنيو">
+    <button class="search-clear" id="searchClear" type="button" aria-label="مسح البحث" hidden>&times;</button>
+  </div>
+
+  <a class="album-btn" id="albumBtn" href="assets/sugar-lili-album.pdf" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.6" cy="10" r="1.5"/><path d="M21 16.5l-4.6-4.6L7.4 20"/></svg>
+    <span>اتفرج على الشغل واختار</span>
+  </a>
+</header>
+
+<nav class="category-nav" id="categoryNav" aria-label="أقسام المنيو"></nav>
+
+<main class="main-content">
+  <div id="productsGrid" class="products-grid" aria-live="polite"></div>
+  <div id="emptyState" class="empty-state" hidden>
+    <div class="empty-state-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.6-4.6"/></svg></div>
+    <h2 class="empty-state-title">مفيش حاجة بالاسم ده</h2>
+    <p class="empty-state-text">جرّبي اسم تاني أو اختاري من الأقسام.</p>
+  </div>
+
+  <p class="capacity-note" id="capacityNote"></p>
+</main>
+
+<button class="cart-bar" id="cartBar" type="button" hidden>
+  <span class="cart-bar-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 11H7.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-bar-count" id="cartBarCount">0</span></span>
+  <span class="cart-bar-label" id="cartBarLabel">عرض الطلب</span>
+</button>
+
+<!-- product sheet -->
+<div class="sheet-overlay" id="productOverlay" hidden></div>
+<section class="bottom-sheet" id="productSheet" role="dialog" aria-modal="true" aria-labelledby="productSheetName" hidden>
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <button class="sheet-close" id="productSheetClose" type="button" aria-label="إغلاق">&times;</button>
+  <div class="sheet-scroll">
+    <img id="productSheetImage" class="sheet-image" src="" alt="">
+    <div class="sheet-body">
+      <div class="sheet-header">
+        <h2 class="sheet-name" id="productSheetName"></h2>
+      </div>
+      <p class="sheet-description" id="productSheetDescription"></p>
+      <p class="sheet-advance" id="productSheetAdvance" hidden>المنتج ده بيتحجز قبل المناسبة، وبنأكد الموعد بالرسالة.</p>
+      <div id="productSheetOptions" class="sheet-options"></div>
+      <div class="sheet-quantity">
+        <span class="sheet-quantity-label">الكمية</span>
+        <div class="qty-control">
+          <button class="qty-btn" id="sheetQtyMinus" type="button" aria-label="تقليل الكمية">&minus;</button>
+          <span class="qty-value" id="sheetQtyValue">1</span>
+          <button class="qty-btn" id="sheetQtyPlus" type="button" aria-label="زيادة الكمية">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sheet-footer">
+    <a class="btn btn-ghost btn-block album-in-sheet" id="productAlbumBtn" href="assets/sugar-lili-album.pdf" target="_blank" rel="noopener" hidden>اتفرج على الشغل واختار</a>
+    <button class="btn btn-primary btn-block" id="addToCartBtn" type="button">
+      <span>أضيفي للطلب</span>
+    </button>
+  </div>
+</section>
+
+<!-- cart sheet -->
+<div class="sheet-overlay" id="cartOverlay" hidden></div>
+<section class="bottom-sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartSheetTitle" hidden>
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <button class="sheet-close" id="cartSheetClose" type="button" aria-label="إغلاق">&times;</button>
+  <div class="sheet-header-row">
+    <h2 class="sheet-title" id="cartSheetTitle">طلبك</h2>
+    <button class="link-btn" id="clearCartBtn" type="button">إفراغ الطلب</button>
+  </div>
+  <div class="sheet-scroll">
+    <div id="cartItemsList" class="cart-items-list"></div>
+    <div class="cart-empty-state" id="cartEmptyState" hidden>
+      <div class="empty-state-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.2 11H7.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+      <h3 class="empty-state-title">لسه مفيش حاجة في الطلب</h3>
+      <p class="empty-state-text">اختاري حاجة من المنيو وابدأي طلبك.</p>
+    </div>
+    <p class="price-note-block" id="cartPriceNote"></p>
+  </div>
+  <div class="sheet-footer">
+    <button class="btn btn-primary btn-block" id="goToCheckoutBtn" type="button">كمّلي الطلب</button>
+  </div>
+</section>
+
+<!-- checkout sheet -->
+<div class="sheet-overlay" id="checkoutOverlay" hidden></div>
+<section class="bottom-sheet" id="checkoutSheet" role="dialog" aria-modal="true" aria-labelledby="checkoutSheetTitle" hidden>
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <button class="sheet-close" id="checkoutSheetClose" type="button" aria-label="إغلاق">&times;</button>
+  <div class="sheet-header-row"><h2 class="sheet-title" id="checkoutSheetTitle">بيانات الطلب</h2></div>
+  <div class="sheet-scroll">
+    <form id="checkoutForm" class="checkout-form" novalidate>
+      <div class="field">
+        <label for="customerName">الاسم</label>
+        <input type="text" id="customerName" name="customerName" autocomplete="name" placeholder="اكتبي اسمك">
+        <span class="field-error" id="errorName" hidden></span>
+      </div>
+      <div class="field">
+        <label for="customerPhone">رقم الموبايل</label>
+        <input type="tel" id="customerPhone" name="customerPhone" autocomplete="tel" placeholder="01xxxxxxxxx" inputmode="numeric">
+        <span class="field-error" id="errorPhone" hidden></span>
+      </div>
+      <p class="pickup-note" id="pickupNote"></p>
+      <div class="field">
+        <label for="eventDate">تاريخ المناسبة (لو الطلب لمناسبة)</label>
+        <input type="date" id="eventDate" name="eventDate">
+      </div>
+      <div class="field">
+        <label for="orderNotes">ملاحظات (اختياري)</label>
+        <textarea id="orderNotes" name="orderNotes" rows="2" placeholder="حشو معين، كتابة على التورتة، أي تفاصيل تانية"></textarea>
+      </div>
+    </form>
+    <p class="price-note-block" id="checkoutPriceNote"></p>
+  </div>
+  <div class="sheet-footer">
+    <button class="btn btn-whatsapp btn-block" id="confirmOrderBtn" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.4 21.5 10.2 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.3l-.3-.2-3.2 1 1-3.1-.2-.3C4 15 3.5 13.5 3.5 12 3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20.2 12 20.2z"/></svg>
+      <span>إرسال الطلب على واتساب</span>
+    </button>
+  </div>
+</section>
+
+<!-- info sheet -->
+<div class="sheet-overlay" id="infoOverlay" hidden></div>
+<section class="bottom-sheet bottom-sheet-small" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoSheetTitle" hidden>
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <button class="sheet-close" id="infoSheetClose" type="button" aria-label="إغلاق">&times;</button>
+  <div class="sheet-body">
+    <h2 class="sheet-title" id="infoSheetTitle">عن sugar lili</h2>
+    <p class="info-text">كيك بيتي معمول بحب لكل مناسباتك. الطلبات بتتأكد بالرسالة، والأماكن محدودة، فالأفضل تحجز قبل المناسبة بفترة.</p>
+    <ul class="info-list">
+      <li><strong>الطلب عبر واتساب:</strong> <span id="infoWhatsapp">01091542803</span></li>
+      <li><strong>الحجز:</strong> <span id="infoAdvance"></span></li>
+      <li><strong>الأسعار:</strong> <span id="infoPrice"></span></li>
+      <li><strong>الاستلام:</strong> <span id="infoPickup"></span></li>
+    </ul>
+    <a class="btn btn-whatsapp btn-block" id="infoWhatsappBtn" href="#" target="_blank" rel="noopener">كلميني على واتساب</a>
+    <a class="btn btn-ghost btn-block" id="infoFacebookBtn" href="#" target="_blank" rel="noopener" hidden>صفحة الفيسبوك</a>
+  </div>
+</section>
+
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<script src="data/config.js"></script>
+<script src="data/menu.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
